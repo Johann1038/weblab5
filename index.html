@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cake Order Bill Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+    function calculateBill() {
+        var total = 0;
+
+        for (var i = 1; i <= 3; i++) {
+            var cakeType = document.getElementById("cake" + i).value;
+            var qty = parseInt(document.getElementById("qty" + i).value) || 0;
+
+            var price = 0;
+            if (cakeType === "Chocolate") price = 500;
+            else if (cakeType === "Vanilla") price = 450;
+            else if (cakeType === "Red Velvet") price = 600;
+            else if (cakeType === "Black Forest") price = 550;
+
+            total += price * qty;
+        }
+
+        document.getElementById("result").innerHTML = "Total Bill: ₹" + total;
+    }
+</script>
+
+<div class="container">
+    <h2>🍰 Cake Order Bill</h2>
+
+    <!-- Row 1 -->
+    <div class="cake-select">
+        <label>Select Cake 1:</label>
+        <select id="cake1">
+            <option value="None">-- Select Cake --</option>
+            <option value="Chocolate">Chocolate Cake - ₹500</option>
+            <option value="Vanilla">Vanilla Cake - ₹450</option>
+            <option value="Red Velvet">Red Velvet - ₹600</option>
+            <option value="Black Forest">Black Forest - ₹550</option>
+        </select>
+        <label>Quantity:</label>
+        <select id="qty1">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </select>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="cake-select">
+        <label>Select Cake 2:</label>
+        <select id="cake2">
+            <option value="None">-- Select Cake --</option>
+            <option value="Chocolate">Chocolate Cake - ₹500</option>
+            <option value="Vanilla">Vanilla Cake - ₹450</option>
+            <option value="Red Velvet">Red Velvet - ₹600</option>
+            <option value="Black Forest">Black Forest - ₹550</option>
+        </select>
+        <label>Quantity:</label>
+        <select id="qty2">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </select>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="cake-select">
+        <label>Select Cake 3:</label>
+        <select id="cake3">
+            <option value="None">-- Select Cake --</option>
+            <option value="Chocolate">Chocolate Cake - ₹500</option>
+            <option value="Vanilla">Vanilla Cake - ₹450</option>
+            <option value="Red Velvet">Red Velvet - ₹600</option>
+            <option value="Black Forest">Black Forest - ₹550</option>
+        </select>
+        <label>Quantity:</label>
+        <select id="qty3">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </select>
+    </div>
+
+    <button onclick="calculateBill()">Calculate Bill</button>
+    <div class="result" id="result"></div>
+</div>
+
+<!-- Cake Gallery -->
+<div class="gallery">
+    <h3>Our Cakes</h3>
+    <div class="gallery-grid">
+        <img src="https://tfcakes.in/images/products/230410_112838_043_564.jpg" alt="Chocolate Cake">
+        <img src="https://www.mybakingaddiction.com/wp-content/uploads/2025/04/sliced-vanilla-cake.jpg" alt="Vanilla Cake">
+        <img src="https://www.warmoven.in/cdn/shop/files/heartfelt_red_velvet_cake.jpg?v=1749833349&width=1080" alt="Red Velvet Cake">
+        <img src="https://loveplusflour.in/cdn/shop/files/black-forest-cake0001chbl-AAA.jpg?v=1720952215" alt="Black Forest Cake">
+    </div>
+</div>
+
+</body>
+</html>
